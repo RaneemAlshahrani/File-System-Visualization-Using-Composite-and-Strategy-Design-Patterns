@@ -1,51 +1,110 @@
 # Folder Traverser and Visualizer
 
-## Project Overview
-This project is a desktop application built with **VB.NET** in **Visual Studio 2022**.  
-It lets the user choose a folder, reads its files and subfolders recursively, calculates folder sizes, and displays the structure in two visual styles: **Tree** and **Bar Chart**.
+## Overview
+Folder Traverser and Visualizer is a Windows Forms application developed using **VB.NET** and **Visual Studio 2022**.
 
-## Main Features
-- Browse and select a folder
-- Recursively traverse folders and files
-- Show file name, size, and extension
-- Calculate the size of folders and subfolders
-- Switch between **Tree** and **Bar Chart** visualization
-- Display the result inside the main form with scrollbars when needed
+The application allows the user to select a folder, recursively scan all files and subfolders, calculate folder sizes, and visualize the folder structure using two different visualization styles:
 
-## Design Pattern Used
+- Tree Visualization
+- Bar Chart Visualization
+
+## Features
+
+- Browse and select any folder on the computer
+- Recursively traverse files and subfolders
+- Calculate folder sizes automatically
+- Display file names, extensions, and sizes
+- Display folder names and total sizes
+- Switch between Tree and Bar Chart views
+- Scrollable visualization panel for large folder structures
+- Responsive interface that adapts to window resizing
+
+## Design Patterns
+
 ### Composite Pattern
-The folder structure follows the **Composite Design Pattern**:
-- **Folder** acts as a composite because it can contain files or other folders
-- **File** acts as a leaf because it cannot contain children
-- Both are handled in a similar way when traversing and visualizing the structure
+
+The file system structure is implemented using the Composite Design Pattern.
+
+Components:
+
+- `FileSystemComponent` → Abstract base component
+- `File` → Leaf object
+- `Folder` → Composite object containing files and folders
+
+This allows files and folders to be treated uniformly while calculating sizes and traversing the hierarchy.
 
 ### Strategy Pattern
-The visual output can change between **Tree** and **Bar Chart**.  
-This is a good use of the **Strategy Pattern** because the application can switch the visualization method without changing the main logic.
+
+The visualization functionality is implemented using the Strategy Design Pattern.
+
+Strategies:
+
+- `TreeViz`
+- `BarChartViz`
+
+The application can switch between visualization methods at runtime without modifying the underlying folder structure.
+
+## Main Classes
+
+### Form1
+Main application window that:
+- Selects folders
+- Builds the file system model
+- Displays Tree and Bar Chart visualizations
+
+### DiskFileSystemBuilder
+Scans directories and builds the folder/file hierarchy.
+
+### FileSystemComponent
+Abstract parent class containing:
+- Name
+- Size
+- CalculateSize()
+
+### Folder
+Composite node that:
+- Stores child files and folders
+- Calculates total folder size
+
+### File
+Leaf node that:
+- Stores file size
+- Stores file extension
+
+### TreeViz
+Displays the folder hierarchy as connected nodes.
+
+### BarChartViz
+Displays folder contents as size-based horizontal bars.
 
 ## Technologies
-- **Language:** VB.NET
-- **IDE:** Visual Studio 2022
-- **Platform:** Windows Forms
-- **Approach:** Object-oriented design
 
-## How It Works
-1. The user clicks **Browse** and selects a folder.
-2. The program reads the folder contents recursively.
-3. The app builds the internal folder/file structure.
-4. Folder sizes are calculated.
-5. The structure is shown using either:
-   - **Tree view style**
-   - **Bar chart style**
+- VB.NET
+- Windows Forms
+- Visual Studio 2022
+- Object-Oriented Programming (OOP)
 
-## Notes
-- The visualization is drawn by code.
-- The interface is responsive to form resizing.
-- Scrollbars appear when the content is larger than the panel.
+## How the Program Works
 
-## Screenshot
+1. Click **Browse**.
+2. Select a folder.
+3. The application scans all files and subfolders recursively.
+4. Folder sizes are calculated using `CalculateSize()`.
+5. The structure is displayed in the selected visualization mode.
+6. Users can switch between Tree and Bar Chart views at any time.
 
-1. Tree visualization
+## Screenshots
+
+### Tree Visualization
+
 ![Tree visualization](Tree-visualization.png)
-2. Bar Chart visualization
+
+### Bar Chart Visualization
+
 ![Bar Chart visualization](Bar-Chart-visualization.png)
+
+## Author
+
+**Raneem Alshahrani**  
+KFUPM – SWE 316  
+Assignment 2
